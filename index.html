@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🥳</title>
+    <style>
+        body {
+            background-color: #ffdeeb; /* Pink Pastel Lucu */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: #ff4d94;
+            font-size: 3em;
+            text-shadow: 2px 2px #fff;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .cake {
+            font-size: 80px;
+            margin: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cake:hover {
+            transform: scale(1.2);
+        }
+
+        p {
+            font-size: 1.5em;
+            color: #666;
+        }
+
+        /* Animasi Balon Terbang */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            background: #ff75a0;
+            border-radius: 50%;
+            animation: fly 6s linear infinite;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        .btn {
+            background-color: #ff4d94;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px #ff0066;
+        }
+
+        .btn:active {
+            box-shadow: 0 2px #ff0066;
+            transform: translateY(3px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Selamat Ulang Tahun! 🎉</h1>
+        <div class="cake" onclick="alert('Tiup lilinnya! 🎂✨')">🎂</div>
+        <p>Semoga harimu penuh dengan kebahagiaan dan cokelat!</p>
+        <button class="btn" onclick="tambahBalon()">Klik Untuk Balon!</button>
+    </div>
+
+    <!-- Script untuk membuat balon tambahan secara dinamis -->
+    <script>
+        function tambahBalon() {
+            const colors = ['#ff75a0', '#75d1ff', '#ffef75', '#a0ff75', '#d175ff'];
+            const balloon = document.createElement("div");
+            balloon.className = "balloon";
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.appendChild(balloon);
+            
+            // Hapus balon setelah terbang agar tidak memenuhi memori
+            setTimeout(() => { balloon.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
